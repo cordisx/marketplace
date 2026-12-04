@@ -22,7 +22,6 @@
   "version": "0.1.0",
   "source": "https://github.com/cordisx/plugin-conversations",
   "artifact": {
-    "publisherIdentity": "npm:@cordisx",
     "packageName": "@cordisx/plugin-conversations",
     "downloadUrl": "https://github.com/cordisx/plugin-conversations/releases/download/v0.1.0/cordisx-plugin-conversations-0.1.0.tgz",
     "integrity": "sha256:18abe8c92b87d6fbd9177ec50c9baa84c6113ba50233e5b2fd1691886fb6503d"
