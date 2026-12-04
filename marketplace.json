@@ -1,7 +1,7 @@
 {
   "$schema": "https://raw.githubusercontent.com/cordisx/cordisx-protocol/main/schemas/marketplace-feed.v8.schema.json",
   "schemaVersion": 8,
-  "generatedAt": "2026-11-24T23:07:02Z",
+  "generatedAt": "2026-12-04T05:22:16Z",
   "trust": {
     "authority": "cordisx.marketplace.codeowners/v1",
     "root": "https://raw.githubusercontent.com/cordisx/marketplace/main/marketplace.json",
@@ -300,6 +300,52 @@
         "presentation",
         "session",
         "backdrop"
+      ]
+    },
+    {
+      "$schema": "https://raw.githubusercontent.com/cordisx/cordisx-protocol/main/schemas/marketplace-plugin.v8.schema.json",
+      "schemaVersion": 8,
+      "id": "conversations",
+      "fallbackLocale": "en",
+      "name": "Conversations",
+      "description": "Chat with Codex or AGY through the CordisX local Provider Fleet. Choose a model, continue a conversation across runtimes, and display message origins.",
+      "localizations": {
+        "zh-CN": {
+          "name": "对话",
+          "description": "通过 CordisX 本地 Provider Fleet 与 Codex 或 AGY 对话，可选择模型、跨运行时接续并显示消息来源。",
+          "authors": [
+            "CordisX 团队"
+          ],
+          "keywords": [
+            "对话",
+            "模型",
+            "MCP"
+          ]
+        }
+      },
+      "version": "0.1.0",
+      "source": "https://github.com/cordisx/plugin-conversations",
+      "artifact": {
+        "publisherIdentity": "npm:@cordisx",
+        "packageName": "@cordisx/plugin-conversations",
+        "downloadUrl": "https://github.com/cordisx/plugin-conversations/releases/download/v0.1.0/cordisx-plugin-conversations-0.1.0.tgz",
+        "integrity": "sha256:18abe8c92b87d6fbd9177ec50c9baa84c6113ba50233e5b2fd1691886fb6503d"
+      },
+      "homepage": "https://github.com/cordisx/plugin-conversations#readme",
+      "license": "UNLICENSED",
+      "compatibility": {
+        "cordisx": "=0.1.0-beta.100"
+      },
+      "authors": [
+        {
+          "name": "CordisX",
+          "url": "https://github.com/cordisx"
+        }
+      ],
+      "keywords": [
+        "chat",
+        "models",
+        "mcp"
       ]
     },
     {
