@@ -60,6 +60,147 @@
     {
       "$schema": "https://raw.githubusercontent.com/cordisx/cordisx-protocol/main/schemas/marketplace-plugin.v8.schema.json",
       "schemaVersion": 8,
+      "id": "browser-cdp",
+      "fallbackLocale": "en",
+      "name": "CDP Browser",
+      "description": "Standalone CDP browser control, live viewport streaming, DOM/region review annotation, and abstract Mesh browser device projection.",
+      "localizations": {
+        "zh-CN": {
+          "name": "CDP 浏览器",
+          "description": "独立的 CDP 浏览器控制、实时画面流、DOM 与区域批注审查以及抽象 Mesh 浏览器设备投射插件。",
+          "authors": [
+            "CordisX 团队"
+          ],
+          "keywords": [
+            "浏览器",
+            "CDP",
+            "批注",
+            "Mesh"
+          ]
+        }
+      },
+      "version": "0.1.0",
+      "source": "https://github.com/cordisx/cordisx/tree/main/packages/plugin-browser-cdp",
+      "artifact": {
+        "packageName": "@cordisx/plugin-browser-cdp",
+        "downloadUrl": "https://github.com/cordisx/cordisx/releases/download/v1.3.0/cordisx-plugin-browser-cdp-0.1.0.tgz",
+        "integrity": "sha256:bcf12489e7083489e0441489f5af35df555c2fff88ecc07b19f651788e14db59"
+      },
+      "homepage": "https://github.com/cordisx/cordisx/tree/main/packages/plugin-browser-cdp#readme",
+      "license": "AGPL-3.0-or-later",
+      "compatibility": {
+        "cordisx": "^1.2.0"
+      },
+      "authors": [
+        {
+          "name": "CordisX",
+          "url": "https://github.com/cordisx"
+        }
+      ],
+      "keywords": [
+        "browser",
+        "cdp",
+        "review",
+        "mesh"
+      ]
+    },
+    {
+      "$schema": "https://raw.githubusercontent.com/cordisx/cordisx-protocol/main/schemas/marketplace-plugin.v8.schema.json",
+      "schemaVersion": 8,
+      "id": "desktop-cua",
+      "fallbackLocale": "en",
+      "name": "Desktop Apps (CUA)",
+      "description": "Standalone Desktop CUA right-side pane for background native GUI inspection, accessibility-tree review comments, and light interaction across local and Mesh remote nodes.",
+      "localizations": {
+        "zh-CN": {
+          "name": "桌面应用 (CUA)",
+          "description": "独立的桌面应用 CUA 右侧面板插件，支持后台原生 GUI 检查、无障碍树批注评论及本地与 Mesh 远程节点轻量交互。",
+          "authors": [
+            "CordisX 团队"
+          ],
+          "keywords": [
+            "桌面",
+            "CUA",
+            "批注",
+            "Mesh"
+          ]
+        }
+      },
+      "version": "0.1.0",
+      "source": "https://github.com/cordisx/cordisx/tree/main/packages/plugin-desktop-cua",
+      "artifact": {
+        "packageName": "@cordisx/plugin-desktop-cua",
+        "downloadUrl": "https://github.com/cordisx/cordisx/releases/download/v1.3.0/cordisx-plugin-desktop-cua-0.1.0.tgz",
+        "integrity": "sha256:a7285ff8993207ef852b53aecf9b174398248ebb7e20b6ac70e51a442aee83d9"
+      },
+      "homepage": "https://github.com/cordisx/cordisx/tree/main/packages/plugin-desktop-cua#readme",
+      "license": "AGPL-3.0-or-later",
+      "compatibility": {
+        "cordisx": "^1.2.0"
+      },
+      "authors": [
+        {
+          "name": "CordisX",
+          "url": "https://github.com/cordisx"
+        }
+      ],
+      "keywords": [
+        "desktop",
+        "cua",
+        "review",
+        "mesh"
+      ]
+    },
+    {
+      "$schema": "https://raw.githubusercontent.com/cordisx/cordisx-protocol/main/schemas/marketplace-plugin.v8.schema.json",
+      "schemaVersion": 8,
+      "id": "mobile-adb",
+      "fallbackLocale": "en",
+      "name": "Android Mobile (ADB)",
+      "description": "Standalone Android ADB right-side pane for USB & wireless device inspection, uiautomator widget review comments, live tap/swipe overlays, and light interaction across local and Mesh remote nodes.",
+      "localizations": {
+        "zh-CN": {
+          "name": "安卓手机 (ADB)",
+          "description": "独立的安卓 ADB 右侧面板插件，支持 USB 与无线设备检查、uiautomator 控件批注、实时点击滑动叠加动效及本地与 Mesh 远程节点轻量交互。",
+          "authors": [
+            "CordisX 团队"
+          ],
+          "keywords": [
+            "安卓",
+            "ADB",
+            "批注",
+            "Mesh"
+          ]
+        }
+      },
+      "version": "0.1.0",
+      "source": "https://github.com/cordisx/cordisx/tree/main/packages/plugin-mobile-adb",
+      "artifact": {
+        "packageName": "@cordisx/plugin-mobile-adb",
+        "downloadUrl": "https://github.com/cordisx/cordisx/releases/download/v1.3.0/cordisx-plugin-mobile-adb-0.1.0.tgz",
+        "integrity": "sha256:276b8665e329fe62a655db76c5d8d7f2ae479c30e2ae3444e0488cbc7e6b140a"
+      },
+      "homepage": "https://github.com/cordisx/cordisx/tree/main/packages/plugin-mobile-adb#readme",
+      "license": "AGPL-3.0-or-later",
+      "compatibility": {
+        "cordisx": "^1.2.0"
+      },
+      "authors": [
+        {
+          "name": "CordisX",
+          "url": "https://github.com/cordisx"
+        }
+      ],
+      "keywords": [
+        "android",
+        "adb",
+        "mobile",
+        "mesh"
+      ]
+    },
+    {
+      "$schema": "https://raw.githubusercontent.com/cordisx/cordisx-protocol/main/schemas/marketplace-plugin.v8.schema.json",
+      "schemaVersion": 8,
       "id": "agent-trace-showcase",
       "fallbackLocale": "en",
       "name": "Agent Trace",

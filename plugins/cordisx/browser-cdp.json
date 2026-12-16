@@ -1,0 +1,47 @@
+{
+  "$schema": "https://raw.githubusercontent.com/cordisx/cordisx-protocol/main/schemas/marketplace-plugin.v8.schema.json",
+  "schemaVersion": 8,
+  "id": "browser-cdp",
+  "fallbackLocale": "en",
+  "name": "CDP Browser",
+  "description": "Standalone CDP browser control, live viewport streaming, DOM/region review annotation, and abstract Mesh browser device projection.",
+  "localizations": {
+    "zh-CN": {
+      "name": "CDP 浏览器",
+      "description": "独立的 CDP 浏览器控制、实时画面流、DOM 与区域批注审查以及抽象 Mesh 浏览器设备投射插件。",
+      "authors": [
+        "CordisX 团队"
+      ],
+      "keywords": [
+        "浏览器",
+        "CDP",
+        "批注",
+        "Mesh"
+      ]
+    }
+  },
+  "version": "0.1.0",
+  "source": "https://github.com/cordisx/cordisx/tree/main/packages/plugin-browser-cdp",
+  "artifact": {
+    "packageName": "@cordisx/plugin-browser-cdp",
+    "downloadUrl": "https://github.com/cordisx/cordisx/releases/download/v1.3.0/cordisx-plugin-browser-cdp-0.1.0.tgz",
+    "integrity": "sha256:bcf12489e7083489e0441489f5af35df555c2fff88ecc07b19f651788e14db59"
+  },
+  "homepage": "https://github.com/cordisx/cordisx/tree/main/packages/plugin-browser-cdp#readme",
+  "license": "AGPL-3.0-or-later",
+  "compatibility": {
+    "cordisx": "^1.2.0"
+  },
+  "authors": [
+    {
+      "name": "CordisX",
+      "url": "https://github.com/cordisx"
+    }
+  ],
+  "keywords": [
+    "browser",
+    "cdp",
+    "review",
+    "mesh"
+  ]
+}
