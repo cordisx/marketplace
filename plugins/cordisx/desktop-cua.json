@@ -1,0 +1,47 @@
+{
+  "$schema": "https://raw.githubusercontent.com/cordisx/cordisx-protocol/main/schemas/marketplace-plugin.v8.schema.json",
+  "schemaVersion": 8,
+  "id": "desktop-cua",
+  "fallbackLocale": "en",
+  "name": "Desktop Apps (CUA)",
+  "description": "Standalone Desktop CUA right-side pane for background native GUI inspection, accessibility-tree review comments, and light interaction across local and Mesh remote nodes.",
+  "localizations": {
+    "zh-CN": {
+      "name": "桌面应用 (CUA)",
+      "description": "独立的桌面应用 CUA 右侧面板插件，支持后台原生 GUI 检查、无障碍树批注评论及本地与 Mesh 远程节点轻量交互。",
+      "authors": [
+        "CordisX 团队"
+      ],
+      "keywords": [
+        "桌面",
+        "CUA",
+        "批注",
+        "Mesh"
+      ]
+    }
+  },
+  "version": "0.1.0",
+  "source": "https://github.com/cordisx/cordisx/tree/main/packages/plugin-desktop-cua",
+  "artifact": {
+    "packageName": "@cordisx/plugin-desktop-cua",
+    "downloadUrl": "https://github.com/cordisx/cordisx/releases/download/v1.3.0/cordisx-plugin-desktop-cua-0.1.0.tgz",
+    "integrity": "sha256:a7285ff8993207ef852b53aecf9b174398248ebb7e20b6ac70e51a442aee83d9"
+  },
+  "homepage": "https://github.com/cordisx/cordisx/tree/main/packages/plugin-desktop-cua#readme",
+  "license": "AGPL-3.0-or-later",
+  "compatibility": {
+    "cordisx": "^1.2.0"
+  },
+  "authors": [
+    {
+      "name": "CordisX",
+      "url": "https://github.com/cordisx"
+    }
+  ],
+  "keywords": [
+    "desktop",
+    "cua",
+    "review",
+    "mesh"
+  ]
+}
