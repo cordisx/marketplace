@@ -20,12 +20,12 @@
       ]
     }
   },
-  "version": "0.1.0",
+  "version": "0.1.1",
   "source": "https://github.com/cordisx/cordisx/tree/main/packages/plugin-browser-cdp",
   "artifact": {
     "packageName": "@cordisx/plugin-browser-cdp",
-    "downloadUrl": "https://github.com/cordisx/cordisx/releases/download/v1.3.0/cordisx-plugin-browser-cdp-0.1.0.tgz",
-    "integrity": "sha256:bcf12489e7083489e0441489f5af35df555c2fff88ecc07b19f651788e14db59"
+    "downloadUrl": "https://github.com/cordisx/cordisx/releases/download/v1.3.2/cordisx-plugin-browser-cdp-0.1.1.tgz",
+    "integrity": "sha256:2a5d97ba73e20029612f8cd969a7eeee20a2caf97b5bd41258976b4dddf22a7e"
   },
   "homepage": "https://github.com/cordisx/cordisx/tree/main/packages/plugin-browser-cdp#readme",
   "license": "AGPL-3.0-or-later",

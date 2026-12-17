@@ -1,7 +1,7 @@
 {
   "$schema": "https://raw.githubusercontent.com/cordisx/cordisx-protocol/main/schemas/marketplace-feed.v8.schema.json",
   "schemaVersion": 8,
-  "generatedAt": "2026-12-16T14:41:00Z",
+  "generatedAt": "2026-12-17T15:56:00Z",
   "trust": {
     "authority": "cordisx.marketplace.codeowners/v1",
     "root": "https://raw.githubusercontent.com/cordisx/marketplace/main/marketplace.json",
@@ -79,12 +79,12 @@
           ]
         }
       },
-      "version": "0.1.0",
+      "version": "0.1.1",
       "source": "https://github.com/cordisx/cordisx/tree/main/packages/plugin-browser-cdp",
       "artifact": {
         "packageName": "@cordisx/plugin-browser-cdp",
-        "downloadUrl": "https://github.com/cordisx/cordisx/releases/download/v1.3.0/cordisx-plugin-browser-cdp-0.1.0.tgz",
-        "integrity": "sha256:bcf12489e7083489e0441489f5af35df555c2fff88ecc07b19f651788e14db59"
+        "downloadUrl": "https://github.com/cordisx/cordisx/releases/download/v1.3.2/cordisx-plugin-browser-cdp-0.1.1.tgz",
+        "integrity": "sha256:2a5d97ba73e20029612f8cd969a7eeee20a2caf97b5bd41258976b4dddf22a7e"
       },
       "homepage": "https://github.com/cordisx/cordisx/tree/main/packages/plugin-browser-cdp#readme",
       "license": "AGPL-3.0-or-later",
@@ -464,12 +464,12 @@
           ]
         }
       },
-      "version": "1.2.1",
+      "version": "1.2.2",
       "source": "https://github.com/cordisx/plugin-conversations",
       "artifact": {
         "packageName": "@cordisx/plugin-conversations",
-        "downloadUrl": "https://github.com/cordisx/plugin-conversations/releases/download/v1.2.1/cordisx-plugin-conversations-1.2.1.tgz",
-        "integrity": "sha256:2260d0751335bb87050041564e246310fc80cd4511db03c1ec30cd8ea3bd6c85"
+        "downloadUrl": "https://github.com/cordisx/plugin-conversations/releases/download/v1.2.2/cordisx-plugin-conversations-1.2.2.tgz",
+        "integrity": "sha256:6f88785c73aeab30f043373fe1b7d805152e333f7b773ddcb3352e6912b67f3a"
       },
       "homepage": "https://github.com/cordisx/plugin-conversations#readme",
       "license": "UNLICENSED",
