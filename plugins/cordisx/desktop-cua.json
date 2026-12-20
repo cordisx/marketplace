@@ -20,12 +20,12 @@
       ]
     }
   },
-  "version": "0.1.0",
+  "version": "0.1.1",
   "source": "https://github.com/cordisx/cordisx/tree/main/packages/plugin-desktop-cua",
   "artifact": {
     "packageName": "@cordisx/plugin-desktop-cua",
-    "downloadUrl": "https://github.com/cordisx/cordisx/releases/download/v1.3.0/cordisx-plugin-desktop-cua-0.1.0.tgz",
-    "integrity": "sha256:a7285ff8993207ef852b53aecf9b174398248ebb7e20b6ac70e51a442aee83d9"
+    "downloadUrl": "https://github.com/cordisx/cordisx/releases/download/v1.3.3/cordisx-plugin-desktop-cua-0.1.1.tgz",
+    "integrity": "sha256:ce4b208082296a1c5b3c121d386ca74ccb6663bd36fd2fa3383e190b7a3d9a56"
   },
   "homepage": "https://github.com/cordisx/cordisx/tree/main/packages/plugin-desktop-cua#readme",
   "license": "AGPL-3.0-or-later",

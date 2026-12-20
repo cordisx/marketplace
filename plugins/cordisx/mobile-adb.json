@@ -20,12 +20,12 @@
       ]
     }
   },
-  "version": "0.1.0",
+  "version": "0.1.1",
   "source": "https://github.com/cordisx/cordisx/tree/main/packages/plugin-mobile-adb",
   "artifact": {
     "packageName": "@cordisx/plugin-mobile-adb",
-    "downloadUrl": "https://github.com/cordisx/cordisx/releases/download/v1.3.0/cordisx-plugin-mobile-adb-0.1.0.tgz",
-    "integrity": "sha256:276b8665e329fe62a655db76c5d8d7f2ae479c30e2ae3444e0488cbc7e6b140a"
+    "downloadUrl": "https://github.com/cordisx/cordisx/releases/download/v1.3.3/cordisx-plugin-mobile-adb-0.1.1.tgz",
+    "integrity": "sha256:14b26baf898034e03596e2e15ad4bd113e88fbd776cf977ae28ea85fc2166377"
   },
   "homepage": "https://github.com/cordisx/cordisx/tree/main/packages/plugin-mobile-adb#readme",
   "license": "AGPL-3.0-or-later",

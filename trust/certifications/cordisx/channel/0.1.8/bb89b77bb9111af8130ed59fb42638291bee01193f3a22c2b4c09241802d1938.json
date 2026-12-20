@@ -4,19 +4,19 @@
   "level": "cordisx-certified",
   "identity": {
     "pluginId": "channel",
-    "version": "0.1.7",
+    "version": "0.1.8",
     "canonicalSource": "https://github.com/cordisx/plugin-channel",
-    "integrity": "sha256:0cc75afbf84d117835863b00a57e0412c621b8ec4e2c387327a6dd2e4f123856"
+    "integrity": "sha256:bb89b77bb9111af8130ed59fb42638291bee01193f3a22c2b4c09241802d1938"
   },
   "reviewPolicy": {
     "id": "cordisx-marketplace-review",
     "version": "1.0.0"
   },
-  "reviewedAt": "2026-11-19T21:18:46Z",
-  "expiresAt": "2027-11-19T21:18:46Z",
+  "reviewedAt": "2026-12-20T08:48:00Z",
+  "expiresAt": "2027-12-20T08:48:00Z",
   "reviewer": {
     "authority": "cordisx.marketplace.codeowners/v1",
-    "evidenceRef": "https://github.com/cordisx/marketplace/pull/26"
+    "evidenceRef": "https://github.com/cordisx/marketplace/pull/40"
   },
   "status": "active",
   "label": {
@@ -25,6 +25,6 @@
   },
   "description": {
     "key": "marketplace.channel.certified.description",
-    "fallback": "Channel 0.1.7 artifact reviewed under policy 1.0.0."
+    "fallback": "Channel 0.1.8 artifact reviewed under policy 1.0.0."
   }
 }
