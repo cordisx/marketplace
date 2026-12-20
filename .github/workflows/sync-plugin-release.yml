@@ -1,0 +1,115 @@
+name: Sync Plugin Release
+
+on:
+  repository_dispatch:
+    types: [plugin-released]
+  workflow_dispatch:
+    inputs:
+      plugin_id:
+        description: Plugin ID (e.g. channel, conversations, browser-cdp)
+        required: false
+        type: string
+      version:
+        description: Released semver version
+        required: false
+        type: string
+      download_url:
+        description: Release tarball HTTPS URL
+        required: false
+        type: string
+      integrity:
+        description: Tarball sha256:<hex> digest
+        required: false
+        type: string
+      compatibility_cordisx:
+        description: Optional compatibility.cordisx semver range override
+        required: false
+        type: string
+      commit_sha:
+        description: Optional 40-char source commit SHA (updates raw icon URL if applicable)
+        required: false
+        type: string
+      plugins_json:
+        description: Optional JSON array of plugin objects for batch updates
+        required: false
+        type: string
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: sync-plugin-release-${{ github.event.client_payload.release_tag || github.event.inputs.plugin_id || 'manual' }}
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          token: ${{ secrets.MARKETPLACE_DISPATCH_TOKEN || github.token }}
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - id: prepare
+        name: Build sync payload and metadata
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          CLIENT_PAYLOAD: ${{ toJson(github.event.client_payload) }}
+          INPUT_PLUGIN_ID: ${{ github.event.inputs.plugin_id }}
+          INPUT_VERSION: ${{ github.event.inputs.version }}
+          INPUT_DOWNLOAD_URL: ${{ github.event.inputs.download_url }}
+          INPUT_INTEGRITY: ${{ github.event.inputs.integrity }}
+          INPUT_COMPAT: ${{ github.event.inputs.compatibility_cordisx }}
+          INPUT_COMMIT: ${{ github.event.inputs.commit_sha }}
+          INPUT_PLUGINS_JSON: ${{ github.event.inputs.plugins_json }}
+        run: |
+          if [[ "$EVENT_NAME" == repository_dispatch ]]; then
+            payload="$CLIENT_PAYLOAD"
+          elif [[ -n "$INPUT_PLUGINS_JSON" ]]; then
+            payload=$(jq -n --argjson plugins "$INPUT_PLUGINS_JSON" '{plugins: $plugins}')
+          else
+            payload=$(jq -n \
+              --arg plugin_id "$INPUT_PLUGIN_ID" \
+              --arg version "$INPUT_VERSION" \
+              --arg download_url "$INPUT_DOWNLOAD_URL" \
+              --arg integrity "$INPUT_INTEGRITY" \
+              --arg compatibility_cordisx "$INPUT_COMPAT" \
+              --arg commit_sha "$INPUT_COMMIT" \
+              '{
+                plugin_id: $plugin_id,
+                version: $version,
+                download_url: $download_url,
+                integrity: $integrity
+              }
+              + (if $compatibility_cordisx != "" then {compatibility_cordisx: $compatibility_cordisx} else {} end)
+              + (if $commit_sha != "" then {commit_sha: $commit_sha} else {} end)')
+          fi
+          echo "SYNC_PAYLOAD=$payload" >> "$GITHUB_ENV"
+          summary=$(jq -r '((.plugins // [.]) | map("\(.plugin_id)@\(.version)") | join(", "))' <<< "$payload")
+          branch_suffix=$(jq -r '((.plugins // [.]) | map(.plugin_id) | sort | join("-"))' <<< "$payload" | tr -c 'a-z0-9-' '-')
+          echo "summary=$summary" >> "$GITHUB_OUTPUT"
+          echo "branch=chore/sync-release-${branch_suffix%-}" >> "$GITHUB_OUTPUT"
+      - name: Apply plugin release metadata and rebuild catalog
+        run: |
+          node scripts/sync-plugin-release.mjs
+          npm run build
+          npm run format:check
+          npm run lint:source
+          npm run check
+      - name: Open or update pull request
+        uses: peter-evans/create-pull-request@v7
+        with:
+          token: ${{ secrets.MARKETPLACE_DISPATCH_TOKEN || github.token }}
+          branch: ${{ steps.prepare.outputs.branch }}
+          delete-branch: true
+          commit-message: "chore(release): sync ${{ steps.prepare.outputs.summary }}"
+          title: "chore(release): sync ${{ steps.prepare.outputs.summary }}"
+          body: |
+            Automated Marketplace catalog update triggered by `plugin-released` for `${{ steps.prepare.outputs.summary }}`.
+
+            Verified locally in workflow with `npm run build && npm run format:check && npm run lint:source && npm run check`.
