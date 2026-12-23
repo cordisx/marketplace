@@ -1,7 +1,7 @@
 {
   "$schema": "https://raw.githubusercontent.com/cordisx/cordisx-protocol/main/schemas/marketplace-feed.v8.schema.json",
   "schemaVersion": 8,
-  "generatedAt": "2026-12-20T08:48:00Z",
+  "generatedAt": "2026-12-23T21:54:00Z",
   "trust": {
     "authority": "cordisx.marketplace.codeowners/v1",
     "root": "https://raw.githubusercontent.com/cordisx/marketplace/main/marketplace.json",
@@ -269,15 +269,15 @@
           ]
         }
       },
-      "version": "0.1.8",
+      "version": "0.1.9",
       "source": "https://github.com/cordisx/plugin-channel",
       "artifact": {
         "packageName": "@cordisx/channel",
-        "downloadUrl": "https://github.com/cordisx/plugin-channel/releases/download/v0.1.8/cordisx-channel-0.1.8.tgz",
-        "integrity": "sha256:bb89b77bb9111af8130ed59fb42638291bee01193f3a22c2b4c09241802d1938",
+        "downloadUrl": "https://github.com/cordisx/plugin-channel/releases/download/v0.1.9/cordisx-channel-0.1.9.tgz",
+        "integrity": "sha256:619cbb25f16c4c8f3f0cd6881a111f215c0f40e9f41ee96242a2ca22ca46425c",
         "publisherIdentity": "npm:@cordisx"
       },
-      "icon": "https://raw.githubusercontent.com/cordisx/plugin-channel/7fb10ca9e9b76eea8595468b2279cf54ab5c68fb/assets/channel.png",
+      "icon": "https://raw.githubusercontent.com/cordisx/plugin-channel/1bc6da051f4b9f3506493a4d8aa607740d5b47b3/assets/channel.png",
       "homepage": "https://github.com/cordisx/plugin-channel#readme",
       "license": "AGPL-3.0-or-later",
       "compatibility": {
@@ -464,12 +464,12 @@
           ]
         }
       },
-      "version": "1.2.3",
+      "version": "1.2.5",
       "source": "https://github.com/cordisx/plugin-conversations",
       "artifact": {
         "packageName": "@cordisx/plugin-conversations",
-        "downloadUrl": "https://github.com/cordisx/plugin-conversations/releases/download/v1.2.3/cordisx-plugin-conversations-1.2.3.tgz",
-        "integrity": "sha256:66a84fd52b7a2ac9d0f8d17a35499232f51de01f17e6021c1cd2e9fa419e59d1"
+        "downloadUrl": "https://github.com/cordisx/plugin-conversations/releases/download/v1.2.5/cordisx-plugin-conversations-1.2.5.tgz",
+        "integrity": "sha256:2eaab90a45f6c67f1877822700835d588361f9c6f09fddca6d7a924119dca2c9"
       },
       "homepage": "https://github.com/cordisx/plugin-conversations#readme",
       "license": "UNLICENSED",
@@ -830,16 +830,16 @@
       "level": "cordisx-certified",
       "identity": {
         "pluginId": "channel",
-        "version": "0.1.8",
+        "version": "0.1.9",
         "canonicalSource": "https://github.com/cordisx/plugin-channel",
-        "integrity": "sha256:bb89b77bb9111af8130ed59fb42638291bee01193f3a22c2b4c09241802d1938"
+        "integrity": "sha256:619cbb25f16c4c8f3f0cd6881a111f215c0f40e9f41ee96242a2ca22ca46425c"
       },
       "reviewPolicy": {
         "id": "cordisx-marketplace-review",
         "version": "1.0.0"
       },
-      "reviewedAt": "2026-12-20T08:48:00Z",
-      "expiresAt": "2027-12-20T08:48:00Z",
+      "reviewedAt": "2026-12-23T21:54:00Z",
+      "expiresAt": "2027-12-23T21:54:00Z",
       "reviewer": {
         "authority": "cordisx.marketplace.codeowners/v1",
         "evidenceRef": "https://github.com/cordisx/marketplace/pull/40"
@@ -851,7 +851,7 @@
       },
       "description": {
         "key": "marketplace.channel.certified.description",
-        "fallback": "Channel 0.1.8 artifact reviewed under policy 1.0.0."
+        "fallback": "Channel 0.1.9 artifact reviewed under policy 1.0.0."
       }
     },
     {

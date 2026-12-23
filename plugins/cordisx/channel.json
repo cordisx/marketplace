@@ -20,15 +20,15 @@
       ]
     }
   },
-  "version": "0.1.8",
+  "version": "0.1.9",
   "source": "https://github.com/cordisx/plugin-channel",
   "artifact": {
     "packageName": "@cordisx/channel",
-    "downloadUrl": "https://github.com/cordisx/plugin-channel/releases/download/v0.1.8/cordisx-channel-0.1.8.tgz",
-    "integrity": "sha256:bb89b77bb9111af8130ed59fb42638291bee01193f3a22c2b4c09241802d1938",
+    "downloadUrl": "https://github.com/cordisx/plugin-channel/releases/download/v0.1.9/cordisx-channel-0.1.9.tgz",
+    "integrity": "sha256:619cbb25f16c4c8f3f0cd6881a111f215c0f40e9f41ee96242a2ca22ca46425c",
     "publisherIdentity": "npm:@cordisx"
   },
-  "icon": "https://raw.githubusercontent.com/cordisx/plugin-channel/7fb10ca9e9b76eea8595468b2279cf54ab5c68fb/assets/channel.png",
+  "icon": "https://raw.githubusercontent.com/cordisx/plugin-channel/1bc6da051f4b9f3506493a4d8aa607740d5b47b3/assets/channel.png",
   "homepage": "https://github.com/cordisx/plugin-channel#readme",
   "license": "AGPL-3.0-or-later",
   "compatibility": {
