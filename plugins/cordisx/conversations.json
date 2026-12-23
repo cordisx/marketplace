@@ -19,12 +19,12 @@
       ]
     }
   },
-  "version": "1.2.3",
+  "version": "1.2.5",
   "source": "https://github.com/cordisx/plugin-conversations",
   "artifact": {
     "packageName": "@cordisx/plugin-conversations",
-    "downloadUrl": "https://github.com/cordisx/plugin-conversations/releases/download/v1.2.3/cordisx-plugin-conversations-1.2.3.tgz",
-    "integrity": "sha256:66a84fd52b7a2ac9d0f8d17a35499232f51de01f17e6021c1cd2e9fa419e59d1"
+    "downloadUrl": "https://github.com/cordisx/plugin-conversations/releases/download/v1.2.5/cordisx-plugin-conversations-1.2.5.tgz",
+    "integrity": "sha256:2eaab90a45f6c67f1877822700835d588361f9c6f09fddca6d7a924119dca2c9"
   },
   "homepage": "https://github.com/cordisx/plugin-conversations#readme",
   "license": "UNLICENSED",
