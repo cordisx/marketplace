@@ -4,6 +4,7 @@ import { tmpdir } from 'node:os'
 import path from 'node:path'
 import test from 'node:test'
 import { fileURLToPath } from 'node:url'
+import { assertMonotonicFeedGeneratedAt } from '../scripts/check-monotonic-generated-at.mjs'
 import { applyPluginReleaseSync, normalizePayload } from '../scripts/sync-plugin-release.mjs'
 
 const root = fileURLToPath(new URL('..', import.meta.url))
@@ -100,4 +101,31 @@ test('rejects invalid integrity or malformed plugin_id', () => {
       integrity: 'sha256:short',
     })
   )
+})
+
+test('assertMonotonicFeedGeneratedAt enforces strictly newer generatedAt on feed changes', () => {
+  const base = JSON.stringify({ generatedAt: '2026-12-23T21:54:00Z', plugins: [{ id: 'a', version: '1.0.0' }] })
+  assert.deepEqual(assertMonotonicFeedGeneratedAt(base, base), { changed: false })
+
+  const sameTsChanged = JSON.stringify({
+    generatedAt: '2026-12-23T21:54:00Z',
+    plugins: [{ id: 'a', version: '1.0.1' }],
+  })
+  assert.throws(() => assertMonotonicFeedGeneratedAt(base, sameTsChanged), /without advancing generatedAt/u)
+
+  const olderTsChanged = JSON.stringify({
+    generatedAt: '2026-12-22T21:54:00Z',
+    plugins: [{ id: 'a', version: '1.0.1' }],
+  })
+  assert.throws(() => assertMonotonicFeedGeneratedAt(base, olderTsChanged), /without advancing generatedAt/u)
+
+  const newerTsChanged = JSON.stringify({
+    generatedAt: '2026-12-30T20:14:00Z',
+    plugins: [{ id: 'a', version: '1.0.1' }],
+  })
+  assert.deepEqual(assertMonotonicFeedGeneratedAt(base, newerTsChanged), {
+    changed: true,
+    baseGeneratedAt: '2026-12-23T21:54:00Z',
+    nextGeneratedAt: '2026-12-30T20:14:00Z',
+  })
 })
