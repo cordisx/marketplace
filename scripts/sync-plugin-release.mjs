@@ -141,8 +141,14 @@ async function updateCertificationIfPresent({ rootDir, plugin, item, generatedAt
 export async function applyPluginReleaseSync(rawPayload, options = {}) {
   const rootDir = options.rootDir ?? repositoryRoot
   const now = options.now ?? new Date()
-  const generatedAt = formatIsoMinute(now)
   const payload = normalizePayload(rawPayload)
+  const feedConfigPath = path.join(rootDir, 'feed.config.json')
+  const feedConfig = JSON.parse(await readFile(feedConfigPath, 'utf8'))
+  const candidateGeneratedAt = formatIsoMinute(now)
+  const previousMs = typeof feedConfig.generatedAt === 'string' ? Date.parse(feedConfig.generatedAt) : Number.NaN
+  const generatedAt = Number.isFinite(previousMs) && Date.parse(candidateGeneratedAt) <= previousMs
+    ? formatIsoMinute(new Date(previousMs + 60_000))
+    : candidateGeneratedAt
   const evidenceRef = payload.source_repo && payload.release_tag
     ? `https://github.com/${payload.source_repo}/releases/tag/${payload.release_tag}`
     : undefined
@@ -176,8 +182,6 @@ export async function applyPluginReleaseSync(rawPayload, options = {}) {
     })
   }
 
-  const feedConfigPath = path.join(rootDir, 'feed.config.json')
-  const feedConfig = JSON.parse(await readFile(feedConfigPath, 'utf8'))
   feedConfig.generatedAt = generatedAt
   await writeFile(feedConfigPath, `${JSON.stringify(feedConfig, null, 2)}\n`, 'utf8')
 

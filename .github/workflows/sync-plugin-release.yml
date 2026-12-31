@@ -69,11 +69,11 @@ jobs:
           INPUT_PLUGINS_JSON: ${{ github.event.inputs.plugins_json }}
         run: |
           if [[ "$EVENT_NAME" == repository_dispatch ]]; then
-            payload="$CLIENT_PAYLOAD"
+            payload=$(jq -c . <<< "$CLIENT_PAYLOAD")
           elif [[ -n "$INPUT_PLUGINS_JSON" ]]; then
-            payload=$(jq -n --argjson plugins "$INPUT_PLUGINS_JSON" '{plugins: $plugins}')
+            payload=$(jq -cn --argjson plugins "$INPUT_PLUGINS_JSON" '{plugins: $plugins}')
           else
-            payload=$(jq -n \
+            payload=$(jq -cn \
               --arg plugin_id "$INPUT_PLUGIN_ID" \
               --arg version "$INPUT_VERSION" \
               --arg download_url "$INPUT_DOWNLOAD_URL" \
@@ -89,7 +89,7 @@ jobs:
               + (if $compatibility_cordisx != "" then {compatibility_cordisx: $compatibility_cordisx} else {} end)
               + (if $commit_sha != "" then {commit_sha: $commit_sha} else {} end)')
           fi
-          echo "SYNC_PAYLOAD=$payload" >> "$GITHUB_ENV"
+          printf 'SYNC_PAYLOAD=%s\n' "$payload" >> "$GITHUB_ENV"
           summary=$(jq -r '((.plugins // [.]) | map("\(.plugin_id)@\(.version)") | join(", "))' <<< "$payload")
           branch_suffix=$(jq -r '((.plugins // [.]) | map(.plugin_id) | sort | join("-"))' <<< "$payload" | tr -c 'a-z0-9-' '-')
           echo "summary=$summary" >> "$GITHUB_OUTPUT"
