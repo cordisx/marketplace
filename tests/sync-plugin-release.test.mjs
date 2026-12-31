@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import { cp, mkdir, mkdtemp, readFile, rm, stat } from 'node:fs/promises'
+import { cp, mkdtemp, readdir, readFile, rm, stat, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import path from 'node:path'
 import test from 'node:test'
@@ -9,12 +9,25 @@ import { applyPluginReleaseSync, normalizePayload } from '../scripts/sync-plugin
 
 const root = fileURLToPath(new URL('..', import.meta.url))
 
-async function createTempCatalog() {
+async function createTempCatalog(initialGeneratedAt = '2026-12-20T00:00:00Z') {
   const dir = await mkdtemp(path.join(tmpdir(), 'cordisx-marketplace-sync-'))
   await cp(path.join(root, 'plugins'), path.join(dir, 'plugins'), { recursive: true })
   await cp(path.join(root, 'trust'), path.join(dir, 'trust'), { recursive: true })
-  await cp(path.join(root, 'feed.config.json'), path.join(dir, 'feed.config.json'))
+  const feedConfigPath = path.join(dir, 'feed.config.json')
+  const feedConfig = JSON.parse(await readFile(path.join(root, 'feed.config.json'), 'utf8'))
+  feedConfig.generatedAt = initialGeneratedAt
+  await writeFile(feedConfigPath, `${JSON.stringify(feedConfig, null, 2)}\n`, 'utf8')
   return dir
+}
+
+async function listFilesRecursive(directory) {
+  const results = []
+  for (const entry of await readdir(directory, { withFileTypes: true })) {
+    const fullPath = path.join(directory, entry.name)
+    if (entry.isDirectory()) results.push(...await listFilesRecursive(fullPath))
+    else results.push(fullPath)
+  }
+  return results.sort()
 }
 
 test('sync updates uncertified plugin artifact and feed generatedAt', async () => {
@@ -77,10 +90,49 @@ test('sync updates certified channel plugin, icon SHA, and certification path', 
     assert.equal(cert.expiresAt, '2027-12-21T10:15:00Z')
     assert.equal(cert.reviewer.evidenceRef, 'https://github.com/cordisx/plugin-channel/releases/tag/v0.1.9')
     assert.equal(result.updated[0].certification, 'trust/certifications/cordisx/channel/0.1.9/' + `${hex}.json`)
-    await mkdir(path.join(dir, 'plugins/cordisx'), { recursive: true })
     assert.ok((await stat(certPath)).isFile())
+    assert.deepEqual(await listFilesRecursive(path.join(dir, 'trust/certifications/cordisx/channel')), [certPath])
   } finally {
     await rm(dir, { recursive: true, force: true })
+  }
+})
+
+test('sync advances generatedAt strictly when now is in the same UTC minute or earlier than existing feed', async () => {
+  const baseGeneratedAt = '2026-12-30T20:14:00Z'
+  for (const nowIso of ['2026-12-30T20:14:45Z', '2026-12-30T20:10:00Z']) {
+    const dir = await createTempCatalog(baseGeneratedAt)
+    try {
+      const hex = 'd'.repeat(64)
+      const result = await applyPluginReleaseSync(
+        {
+          source_repo: 'cordisx/plugin-channel',
+          release_tag: 'v0.1.10',
+          plugin_id: 'channel',
+          version: '0.1.10',
+          download_url:
+            'https://github.com/cordisx/plugin-channel/releases/download/v0.1.10/cordisx-channel-0.1.10.tgz',
+          integrity: `sha256:${hex}`,
+        },
+        { rootDir: dir, now: new Date(nowIso) },
+      )
+      assert.equal(result.generatedAt, '2026-12-30T20:15:00Z')
+      const feedConfig = JSON.parse(await readFile(path.join(dir, 'feed.config.json'), 'utf8'))
+      assert.equal(feedConfig.generatedAt, '2026-12-30T20:15:00Z')
+      assert.deepEqual(
+        assertMonotonicFeedGeneratedAt(
+          JSON.stringify({ generatedAt: baseGeneratedAt, plugins: [{ id: 'channel', version: '0.1.9' }] }),
+          JSON.stringify({ generatedAt: feedConfig.generatedAt, plugins: [{ id: 'channel', version: '0.1.10' }] }),
+        ),
+        { changed: true, baseGeneratedAt, nextGeneratedAt: '2026-12-30T20:15:00Z' },
+      )
+
+      const certPath = path.join(dir, 'trust/certifications/cordisx/channel/0.1.10', `${hex}.json`)
+      const cert = JSON.parse(await readFile(certPath, 'utf8'))
+      assert.equal(cert.reviewedAt, '2026-12-30T20:15:00Z')
+      assert.deepEqual(await listFilesRecursive(path.join(dir, 'trust/certifications/cordisx/channel')), [certPath])
+    } finally {
+      await rm(dir, { recursive: true, force: true })
+    }
   }
 })
 
